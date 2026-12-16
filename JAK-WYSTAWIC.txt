@@ -1,0 +1,39 @@
+WISHLY NA GITHUB PAGES: PUBLICZNY LINK DLA KAZDEGO (za darmo, bez bazy, bez serwera)
+===================================================================================
+
+CO DOSTANIESZ
+Link w stylu  https://TWOJ-LOGIN.github.io/wishly/  - kazdy moze wejsc i uzywac strony.
+Strona dziala od razu, bez konfiguracji. Kazdy odwiedzajacy ma wlasne listy zapisane W SWOJEJ PRZEGLADARCE
+(tak jak "baza na komputerze uzytkownika"). Konsekwencje:
+- brak kont, logowania i maili (do tego potrzebny jest serwer - patrz "Konta" na dole),
+- listy nie przechodza miedzy urzadzeniami ani przegladarkami i znikaja po wyczyszczeniu danych przegladarki,
+- Ty jako wlasciciel strony nie widzisz niczyich list (to dobre dla prywatnosci i nie wymaga RODO-wych zgod).
+Dlatego sa przyciski Eksport i Import: uzytkownik moze zrobic kopie pliku i przeniesc listy na inne urzadzenie.
+
+WYSTAWIENIE NA GITHUB (ok. 5 minut)
+1. Rozpakuj ten zip (Wyodrebnij wszystko).
+2. Zaloguj sie na https://github.com > "+" (prawy gorny rog) > "New repository".
+   Nazwa: wishly    Widocznosc: Public (na darmowym koncie Pages wymaga publicznego repozytorium)    > Create repository.
+3. Na stronie repozytorium kliknij "uploading an existing file" i przeciagnij ZAWARTOSC folderu wishly-github
+   (index.html, app.js, supabase.js, config.js, folder konta-opcjonalnie, pliki LICENSE i .nojekyll jesli widoczne)
+   - index.html ma trafic do glownego katalogu repozytorium, a nie do podfolderu. Kliknij "Commit changes".
+4. Settings > Pages > Build and deployment > Source: "Deploy from a branch" > Branch: main, folder: / (root) > Save.
+5. Po 1-2 minutach na tej samej stronie pojawi sie: "Your site is live at https://TWOJ-LOGIN.github.io/wishly/"
+   To jest Twoj link. Wyslij go komukolwiek.
+Chcesz link bez "/wishly"? Nazwij repozytorium dokladnie  TWOJ-LOGIN.github.io  (adres bedzie https://TWOJ-LOGIN.github.io/).
+Wlasna domena: Settings > Pages > Custom domain.
+
+AKTUALIZACJA STRONY
+Wejdz do repozytorium > Add file > Upload files, wrzuc zmienione pliki (te same nazwy nadpisza stare) > Commit.
+Zmiany pojawiaja sie po minucie lub dwoch (odswiez Ctrl+F5).
+
+KONTA I MAILE Z POTWIERDZENIEM (opcjonalnie, pozniej)
+GitHub nie uruchamia serwera ani nie wysyla maili, wiec konta wymagaja zewnetrznego backendu (darmowy Supabase).
+Strona ma to wbudowane: wystarczy wpisac w config.js adres projektu i klucz "anon" Supabase, a przelaczy sie na
+rejestracje, logowanie i potwierdzanie e-mail. Instrukcja krok po kroku jest w pliku:
+    konta-opcjonalnie/JAK-WLACZYC-KONTA.txt
+(wbudowana wysylka maili Supabase wymaga wlasnego SMTP, np. Gmail z "haslem aplikacji" - opisane tam.)
+
+BEZPIECZENSTWO
+- Strona nie wysyla nigdzie Twoich danych; w trybie lokalnym nie laczy sie z zadnym serwerem.
+- Nie wrzucaj na GitHub zadnych kluczy "secret"/"service_role" ani hasel.

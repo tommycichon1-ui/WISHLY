@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src https: http: data:; connect-src 'self' https://*.supabase.co; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>wishly – świąteczna lista życzeń</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcng9IjIyIiBmaWxsPSIjMWY2YjRmIi8+CjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQ2IDYwKSBzY2FsZSguOSkgdHJhbnNsYXRlKC0yNTAgLTE1MCkiPjxnPjxyZWN0IHg9IjIxOCIgeT0iMTMwIiB3aWR0aD0iNjQiIGhlaWdodD0iMTgiIHJ4PSI0IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iMjI0IiB5PSIxNDgiIHdpZHRoPSI1MiIgaGVpZ2h0PSI0MCIgcng9IjQiIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIyNDYiIHk9IjEzMCIgd2lkdGg9IjgiIGhlaWdodD0iNTgiIGZpbGw9IiNmMGI0MjkiLz48ZWxsaXBzZSBjeD0iMjM2IiBjeT0iMTIxIiByeD0iMTEiIHJ5PSI4IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iNCIvPjxlbGxpcHNlIGN4PSIyNjQiIGN5PSIxMjEiIHJ4PSIxMSIgcnk9IjgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSI0Ii8+PGNpcmNsZSBjeD0iMjUwIiBjeT0iMTI0IiByPSI1IiBmaWxsPSIjZjBiNDI5Ii8+PC9nPjwvZz4KPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTE3MSAtNjEpIHNjYWxlKDEpIj48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwIDApIj48L2c+PC9nPgo8ZyB0cmFuc2Zvcm09InJvdGF0ZSgxMiA3MCAyMikiPjxwYXRoIGQ9Ik01MiAyNCBDNTQgOCA2OCAtMSA5MCAyIEM4MiA4IDgwIDE3IDg0IDI0IFoiIGZpbGw9IiNkNjM2MmMiLz48cmVjdCB4PSI0OCIgeT0iMjAiIHdpZHRoPSI0MiIgaGVpZ2h0PSIxMSIgcng9IjUuNSIgZmlsbD0iI2ZmZiIvPjxjaXJjbGUgY3g9IjkwIiBjeT0iMyIgcj0iNi41IiBmaWxsPSIjZmZmIi8+PC9nPjwvc3ZnPg==">
+<link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAABmJLR0QA/wD/AP+gvaeTAAAEdklEQVRYhe2XXWyTVRzGf+/br3Xt2nV0fAykBLYhMoQB0YmZRiAhCJtTwQQ/kKAMA4iQeIORYIwEA5glJLvBC1GGGhdQgcQYFI1OTEQYuK1jc4OyD7aVtV1Z1+++xwsdbLTrsCh44XN3zv85/+c5X//3PRJDkFNeYtVq5FcF0nIQ+YCRfwZ9gF2SxMGzuw7VWIzGjYAHqFAPMqZsKisTQhwQYAaRspIhprC4t5/Z/QEmB8JohUASZHbqNAu6jGkLCAdjYFT9RS9WDxE/DMipTxJKnF7WdLhJjylxMWs4ynxDJpYsq2pId6GcU15iFUIcuF3x9W0uNlzuTSg+iM4+Ny0djuttRVGOqrVa1SYhhPl2xBe5+inr6UvKUSSJnVOz6dn3JqXziwlHIpz47Zdv1UIRpUipCWcZTby+7FkW+6OIRjsBez3BC3ZEKBTHrTXpaTbowO/j4A9fDXavUiORl5o8vFG2hhVFC/9sLFkOgIjFCLU0E2ioI9hQR8BeT8hxkboMfaIUc9XcxlWLifj9llQq0qbPIG36DHjqGQCUAR/rLv2OOP8Tn/38zVC6RR2XYQjUsooNS55mxYOLmDRmLP2BAX68cI49R6u43NvN3mOHmG3LJX/CZGRp5DMsG4zkFhSyu6CQK+6r1DSdv6GRzMBbK9dRlFfAri8O0NTVRpbBxHPFS/h0y06WvbuVNY8uw6DTs/XDCrx+P3Om5LG0cAHTxk5EINCo4tNnmzKHr5ht4xMJq45Kljm/u4pV+7ZT19Y6LPb1ltfoq3uPqflL2XrSOWxGAB9vfpvv7bWcbrEzZ0oe99tymTZuEg3tF9lR/T7haGT0FYgpCl7/ADbrhGEGzOlGsl2HGa+9CI5KZo57iZqmG+PStWmMN4/B7fNS62ii1tGUIPsNJN2CPceq2PvCZhbNms+FzstkGU2Uziums3E/9whwRk1sKV3PrNwiGtpbMekNPD73Ybo8vRw/U5NUeBAJt8CkN7D2sRJ0Gi3WDDP5E2yY0w2EImHaXD34uk9hi9Xil0x0ZJRyb46NTEMGoWiETvdVWrrbiSkKJ+tPc7q18e8bWL/4SbaVvTjioNClgwTtu5D1E8lYeGJEXpenl4e2v5zUQMK7o9fqkg66VRjSEhaf0Q3cSSQ0EAzH1/JUEIqER+UkvAWfnDqB1ZSJxWhioiUbWR7u0+LuZiwQikZobLXHjff4+nH5vHxX/2tqBrx+H+8c+YD95dsoyiuIi4fkMwSdoFNreGDafXHxqBLjkR2vcMVzdVQDSc9AltE0aoJEUMuquJKbkoE7gf8N/CcMJP+b/HfhlUE6e9fkJVpkCeWju2ZAkb6UHU5dFYLauyDviek0lTLV1TFFJa0EnDczzjmaU8rs9ftod/UkoygCeXVHRbX7+pNk0ubleSpFdQTB9dorSRI5Fiuqm74FBlUMsyZMVEg4Q2lx2V2+awwEAyOJewTy6rbKz48Dw99E88rLNS51z1ohiedBmglYRpnsreIa0IyQjsZ0msqOimr3YOAPDJOlr33lcCAAAAAASUVORK5CYII=">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<meta name="theme-color" content="#0f2f23">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbf6ec;--ink:#22201c;--mut:#6d675c;--line:#e6dcc8;--pur:#b3302a;--purh:#8f2520;--purbg:#f8e1dd;--grn:#1f6b4f;--grnd:#0f2f23;--grnbg:#dcece3;--gold:#f0b429;--goldbg:#fbeec9;--red:#b3302a;--serif:Fraunces,Georgia,'Times New Roman',serif}
+*{box-sizing:border-box;margin:0}
+body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;min-height:100vh;display:flex;flex-direction:column}
+.hide{display:none!important}
+h1,h2{font-family:var(--serif);font-weight:700;letter-spacing:-.01em}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:5;overflow:hidden}
+#snow i{position:absolute;top:-12px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px rgba(31,107,79,.18);animation:fall linear infinite}
+@keyframes fall{to{transform:translate3d(var(--dx),105vh,0)}}
+.banner{background:var(--grnd);position:relative;z-index:6}
+.banner-in{max-width:1080px;margin:0 auto;padding:12px 20px 6px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.banner .logo{height:96px;width:198px;display:block}
+.me{display:flex;align-items:center;gap:10px;font-size:14px;color:#fff}
+.me .ini{width:32px;height:32px;border-radius:50%;background:var(--gold);color:var(--grnd);display:grid;place-items:center;font-weight:700}
+.link{background:none;border:0;color:var(--mut);font:inherit;font-size:14px;cursor:pointer;padding:0;text-decoration:underline;text-underline-offset:3px}
+.link:hover{color:var(--ink)}.link.danger:hover{color:var(--red)}
+.banner .link{color:#bfdccb}.banner .link:hover{color:#fff}
+.garland{position:relative;z-index:6;height:34px;margin-top:-1px;background:var(--bg)}
+.garland svg{display:block;width:100%;height:34px}
+.garland .a{animation:tw 2.4s ease-in-out infinite}.garland .b{animation:tw 2.4s ease-in-out infinite -1.2s}
+@keyframes tw{0%,100%{opacity:1}50%{opacity:.3}}
+.wrap{width:100%;max-width:1080px;margin:0 auto;padding:18px 20px 60px;flex:1}
+.head{margin-bottom:22px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.head h1{font-size:34px;line-height:1.15}
+.head p{color:var(--mut);font-size:14px;margin-top:6px}
+.count{border:1.5px dashed var(--pur);color:var(--pur);background:#fff;border-radius:8px;padding:8px 14px;font-weight:700;font-size:14px;display:flex;align-items:center;gap:8px}
+.count svg{width:20px;height:20px;color:var(--grn)}
+.tabs{display:flex;gap:26px;flex-wrap:wrap;border-bottom:1px solid var(--line);margin-bottom:22px}
+.tab{padding:10px 0;margin-bottom:-1px;border-bottom:2px solid transparent;color:var(--mut);font-weight:600;font-size:15px;cursor:pointer}
+.tab:hover{color:var(--ink)}.tab.on{color:var(--ink);border-color:var(--pur)}.tab.add{color:var(--grn);font-weight:500}
+.tab small{font-weight:400;color:var(--mut)}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:20px;flex-wrap:wrap}
+.stats{color:var(--mut);font-size:14px}.stats b{color:var(--ink);font-weight:600}
+.bar .r{display:flex;align-items:center;gap:20px}
+.btn{border:1px solid var(--pur);background:var(--pur);color:#fff;border-radius:8px;padding:10px 16px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;text-decoration:none;display:inline-block;text-align:center}
+.btn:hover{background:var(--purh);border-color:var(--purh)}
+.btn.ghost{background:#fff;color:var(--ink);border-color:#cfc5ae}
+.btn.ghost:hover{background:#f6efdf;border-color:#b9ad92}
+.btn.sm{padding:7px 12px;font-size:13px;white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
+.item{background:#fff;border:1px solid var(--line);border-top:4px solid var(--pur);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.item:nth-child(even){border-top-color:var(--grn)}
+.item:hover{border-color:#cfc5ae}
+.pic{aspect-ratio:4/3;background:var(--purbg);display:grid;place-items:center;position:relative;overflow:hidden}
+.item:nth-child(even) .pic{background:var(--grnbg)}
+.pic img{width:100%;height:100%;object-fit:cover}
+.pic svg.ph{width:44px;height:58px;color:#e3a39d}
+.item:nth-child(even) .pic svg.ph{color:#8fc4a8}
+.tag{position:absolute;left:10px;top:10px;background:var(--gold);color:#4a3200;font-size:12px;font-weight:700;padding:3px 8px;border-radius:4px}
+.body{padding:14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.title{font-weight:600;font-size:15px;line-height:1.35;word-break:break-word}
+.pr{font-variant-numeric:tabular-nums;font-size:15px}
+.foot{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:auto;padding-top:10px}
+.lk{width:100%;display:flex;gap:16px;margin-top:4px}.lk .link{font-size:13px}
+.item.bought .title{text-decoration:line-through;color:var(--mut)}
+.item.bought .pic img{filter:grayscale(1);opacity:.55}
+.empty{grid-column:1/-1;padding:44px 20px;text-align:center;color:var(--mut);border:1px dashed #cfc5ae;border-radius:10px;background:#fff}
+.empty p{margin:8px 0 14px}.empty .tree{width:54px;height:66px;color:var(--grn)}
+.modal{position:fixed;inset:0;background:rgba(15,47,35,.5);display:none;place-items:center;padding:16px;z-index:10}
+.modal.show{display:grid}
+.box{background:#fff;border:1px solid var(--line);border-top:5px solid var(--pur);border-radius:12px;padding:24px;width:100%;max-width:440px;box-shadow:0 12px 40px rgba(15,47,35,.25)}
+.box h2{font-size:22px;margin-bottom:6px}
+label{display:block;font-size:13px;font-weight:600;margin:14px 0 5px}
+input{width:100%;padding:10px 12px;border-radius:8px;border:1px solid #d6ccb6;background:#fff;color:var(--ink);font:inherit;font-size:15px}
+input:focus{outline:2px solid var(--grn);border-color:var(--grn)}
+.prev{margin-top:12px;height:110px;border-radius:8px;background:var(--purbg);display:none;overflow:hidden}
+.prev img{width:100%;height:100%;object-fit:cover}
+.acts{display:flex;gap:10px;margin-top:22px;justify-content:flex-end}
+.auth{flex:1;display:grid;place-items:center;padding:18px 16px 40px}
+.authbox{width:100%;max-width:420px;background:#fff;border:1px solid var(--line);border-top:5px solid var(--pur);border-radius:12px;padding:28px 30px 30px}
+.authbox h1{font-size:28px}
+.authbox .sub{color:var(--mut);font-size:14px;margin:4px 0 18px}
+.seg{display:flex;gap:22px;border-bottom:1px solid var(--line);margin-bottom:4px}
+.seg button{border:0;background:none;font:inherit;font-weight:600;font-size:14px;color:var(--mut);padding:8px 0;margin-bottom:-1px;border-bottom:2px solid transparent;cursor:pointer}
+.seg button.on{color:var(--ink);border-color:var(--pur)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.err{color:var(--red);font-size:13px;margin-top:12px;min-height:18px}
+.full{width:100%;margin-top:6px;padding:12px}
+#notice,#localBanner{margin:0 0 18px}
+.info{background:var(--grnbg);color:#14452f;border-radius:8px;padding:10px 12px;font-size:13px;margin-top:12px;line-height:1.45}
+.info a{color:inherit;font-weight:700}
+#aResend{margin-top:8px;font-size:13px}
+.foot-trees{margin-top:auto;position:relative;z-index:1;text-align:center;background:var(--bg)}
+.foot-trees p{font-family:var(--serif);font-weight:600;color:var(--grn);font-size:17px;padding:6px 0 0}
+.foot-trees svg{display:block;width:100%;height:78px}
+@media (prefers-reduced-motion:reduce){.garland .a,.garland .b{animation:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="gift" viewBox="214 106 72 86"><rect x="218" y="130" width="64" height="18" rx="4" fill="currentColor"/><rect x="224" y="148" width="52" height="40" rx="4" fill="currentColor"/><rect x="246" y="130" width="8" height="58" fill="#f0b429"/><ellipse cx="236" cy="121" rx="11" ry="8" fill="none" stroke="currentColor" stroke-width="4"/><ellipse cx="264" cy="121" rx="11" ry="8" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="250" cy="124" r="5" fill="#f0b429"/></symbol>
+<symbol id="tree" viewBox="0 0 40 60"><polygon points="20,1 33,21 26,21 37,39 28,39 40,55 0,55 12,39 3,39 14,21 7,21" fill="currentColor"/><rect x="16.5" y="55" width="7" height="5" fill="#7a4b2a"/><circle cx="20" cy="2" r="2.2" fill="#f0b429"/></symbol>
+<symbol id="flake" viewBox="0 0 24 24"><g stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7"/><path d="M9 4l3 2 3-2M9 20l3-2 3 2"/></g></symbol>
+</defs></svg>
+<div id="snow" aria-hidden="true"></div>
+
+<header class="banner"><div class="banner-in">
+  <svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="185 42 350 170" role="img" aria-label="wishly – świąteczna lista życzeń">
+<rect x="190" y="90" width="120" height="120" rx="30" fill="#1f6b4f"/>
+<g ><rect x="218" y="130" width="64" height="18" rx="4" fill="#fff"/><rect x="224" y="148" width="52" height="40" rx="4" fill="#fff"/><rect x="246" y="130" width="8" height="58" fill="#f0b429"/><ellipse cx="236" cy="121" rx="11" ry="8" fill="none" stroke="#fff" stroke-width="4"/><ellipse cx="264" cy="121" rx="11" ry="8" fill="none" stroke="#fff" stroke-width="4"/><circle cx="250" cy="124" r="5" fill="#f0b429"/></g><g transform="rotate(14 296 96)"><path d="M270 96 C272 70 290 52 322 54 C312 62 309 78 314 96 Z" fill="#d6362c"/><rect x="264" y="90" width="58" height="15" rx="7.5" fill="#fff"/><circle cx="323" cy="55" r="8.5" fill="#fff"/></g>
+<text x="335" y="165" font-family="'Segoe UI',Inter,Roboto,Helvetica,Arial,sans-serif" font-size="56" font-weight="500" fill="#FFFFFF">wishly</text>
+<text x="337" y="192" font-family="'Segoe UI',Inter,Roboto,Helvetica,Arial,sans-serif" font-size="17" fill="#BFDCCB">świąteczna lista życzeń</text>
+</svg>
+  <div class="me hide" id="me"><span class="ini" id="ini"></span><span id="dn"></span><button class="link" id="logout" type="button">Wyloguj</button></div>
+</div></header>
+<div class="garland" aria-hidden="true"><svg preserveAspectRatio="none" height="34"><defs>
+<pattern id="gA" width="120" height="34" patternUnits="userSpaceOnUse"><path d="M0 2 Q60 30 120 2" fill="none" stroke="#3b4a42" stroke-width="1.6"/><circle cx="30" cy="14" r="4.2" fill="#e0453a"/><rect x="28.4" y="7" width="3.2" height="4" rx="1" fill="#3b4a42"/><circle cx="90" cy="14" r="4.2" fill="#59b97f"/><rect x="88.4" y="7" width="3.2" height="4" rx="1" fill="#3b4a42"/></pattern>
+<pattern id="gB" width="120" height="34" patternUnits="userSpaceOnUse"><path d="M0 2 Q60 30 120 2" fill="none" stroke="none"/><circle cx="60" cy="19" r="4.2" fill="#f0b429"/><rect x="58.4" y="12" width="3.2" height="4" rx="1" fill="#3b4a42"/><circle cx="8" cy="3" r="4.2" fill="#f0b429"/><rect x="6.4" y="-4" width="3.2" height="4" rx="1" fill="#3b4a42"/><circle cx="112" cy="3" r="4.2" fill="#f0b429"/><rect x="110.4" y="-4" width="3.2" height="4" rx="1" fill="#3b4a42"/></pattern></defs>
+<rect width="100%" height="34" fill="url(#gA)" class="a"/><rect width="100%" height="34" fill="url(#gB)" class="b"/></svg></div>
+
+<div class="auth hide" id="auth"><div class="authbox">
+  <h1 id="aTitle">Zaloguj się</h1>
+  <div class="sub">Świąteczne listy życzeń w jednym miejscu.</div>
+  <div class="seg"><button id="sLogin" class="on" type="button">Mam konto</button><button id="sReg" type="button">Nowe konto</button></div>
+  <div id="regOnly" class="hide">
+    <div class="two">
+      <div><label for="rFn">Imię</label><input id="rFn" autocomplete="given-name" maxlength="60"></div>
+      <div><label for="rLn">Nazwisko</label><input id="rLn" autocomplete="family-name" maxlength="60"></div>
+    </div>
+    <label for="rDn">Nazwa wyświetlana</label><input id="rDn" maxlength="40" placeholder="np. Kasia">
+  </div>
+  <label for="aEmail">E-mail</label><input id="aEmail" type="email" autocomplete="email">
+  <label for="aPass">Hasło</label><input id="aPass" type="password" autocomplete="current-password" placeholder="co najmniej 8 znaków">
+  <div class="err" id="aErr"></div>
+  <div class="info hide" id="aInfo"></div>
+  <button class="link hide" id="aResend" type="button">Wyślij link potwierdzający ponownie</button>
+  <button class="btn full" id="aGo" type="button">Zaloguj się</button>
+</div></div>
+
+<main class="wrap hide" id="app">
+  <div class="info hide" id="notice" role="status"></div>
+  <div class="info hide" id="localBanner">Tryb lokalny: Twoje listy zapisują się tylko w tej przeglądarce (bez kont i logowania). Zrób kopię przyciskiem „Eksport”, żeby ich nie stracić.</div>
+  <div class="head"><div><h1 id="hello"></h1><p id="who"></p></div>
+    <div class="count"><svg aria-hidden="true"><use href="#flake"/></svg><span id="count"></span></div></div>
+  <div class="tabs" id="tabs"></div>
+  <div class="bar">
+    <div class="stats" id="stats"></div>
+    <div class="r"><button class="link hide" id="expBtn" type="button">Eksport</button><button class="link hide" id="impBtn" type="button">Import</button><input type="file" id="impFile" accept="application/json,.json" hidden><button class="link danger" id="delList" type="button">Usuń listę</button><button class="btn" id="addBtn" type="button">Dodaj prezent</button></div>
+  </div>
+  <div class="grid" id="grid"></div>
+</main>
+
+<footer class="foot-trees" aria-hidden="true"><p>Wesołych Świąt!</p><svg preserveAspectRatio="xMidYMax slice"><defs><pattern id="pt" width="200" height="78" patternUnits="userSpaceOnUse"><use href="#tree" x="10" y="20" width="35" height="52" style="color:#2c7a57"/><use href="#tree" x="46" y="34" width="25" height="38" style="color:#1f6b4f"/><use href="#tree" x="76" y="14" width="39" height="58" style="color:#256f4f"/><use href="#tree" x="120" y="30" width="28" height="42" style="color:#2c7a57"/><use href="#tree" x="158" y="18" width="36" height="54" style="color:#1f6b4f"/></pattern></defs><rect width="100%" height="78" fill="url(#pt)"/><rect y="72" width="100%" height="6" fill="#fff"/></svg></footer>
+
+<div class="modal" id="mItem"><div class="box">
+  <h2 id="mTitle">Nowy prezent</h2>
+  <label>Nazwa</label><input id="fTitle" maxlength="150" placeholder="np. Słuchawki Sony WH-1000XM5">
+  <label>Link do sklepu</label><input id="fUrl" type="url" placeholder="https://...">
+  <label>Link do zdjęcia</label><input id="fImg" type="url" placeholder="https://.../zdjecie.jpg">
+  <div class="prev" id="prev"></div>
+  <label>Cena (zł)</label><input id="fPrice" type="number" min="0" step="0.01" placeholder="0,00">
+  <div class="acts"><button class="btn ghost" data-close type="button">Anuluj</button><button class="btn" id="saveItem" type="button">Zapisz</button></div>
+</div></div>
+
+<div class="modal" id="mList"><div class="box">
+  <h2>Nowa lista</h2>
+  <label>Nazwa listy</label><input id="fList" maxlength="60" placeholder="np. Pod choinkę, Mikołajki, Wigilia">
+  <div class="acts"><button class="btn ghost" data-close type="button">Anuluj</button><button class="btn" id="saveList" type="button">Utwórz</button></div>
+</div></div>
+
+<script src="supabase.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

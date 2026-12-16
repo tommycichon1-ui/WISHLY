@@ -1,0 +1,34 @@
+KONTA + MAILE Z POTWIERDZENIEM (Supabase + GitHub Pages)
+=========================================================
+Po wykonaniu tych krokow strona zamiast trybu lokalnego bedzie miala rejestracje (imie, nazwisko, nazwa
+wyswietlana, e-mail, haslo), logowanie i obowiazkowe potwierdzenie adresu linkiem z maila. Listy beda w bazie
+i dostepne z kazdego urzadzenia. Nazwy menu w panelach moga sie nieznacznie roznic od ponizszych.
+
+KROK 1: SUPABASE (baza + konta)
+1. https://supabase.com > zaloz konto (mozesz przez GitHub) > "New project": nazwa wishly, zapisz haslo bazy,
+   region najblizszy (np. Frankfurt), plan Free.
+2. SQL Editor > New query > wklej CALA zawartosc pliku supabase-setup.sql (z tego folderu) > Run.
+3. Authentication > Providers (Sign In) > Email: "Confirm email" ma byc WLACZONE.
+4. Project Settings > API: skopiuj "Project URL" i klucz "anon"/"publishable" i wklej do pliku config.js
+   (w glownym folderze, zamiast WKLEJ_TUTAJ...). NIGDY nie wklejaj klucza "service_role"/"secret".
+
+KROK 2: PRAWDZIWE MAILE (bez tego maile nie dojda do klientow)
+Wbudowana wysylka Supabase to ok. 2 maile na godzine i tylko do czlonkow Twojego projektu (tylko do testow).
+1. Authentication > Emails > SMTP Settings > Enable custom SMTP.
+2. Gmail: Host smtp.gmail.com, Port 465, Username twoj.adres@gmail.com, Password = "haslo aplikacji" Google
+   (Konto Google > Bezpieczenstwo > Weryfikacja dwuetapowa > Hasla aplikacji), Sender email = ten sam Gmail,
+   Sender name wishly > Save. (Gmail ma limity i maile moga trafiac do spamu; do duzej strony lepszy jest Brevo
+   albo Resend z wlasna domena - ustawia sie tak samo.)
+3. Authentication > Emails > Templates > Confirm sign up: temat "Potwierdź swoje konto w wishly",
+   tresc: zawartosc pliku email-potwierdzenie.html (z tego folderu).
+
+KROK 3: POLACZ ADRES STRONY ZE SUPABASE
+Authentication > URL Configuration:
+  Site URL:      https://TWOJ-LOGIN.github.io/wishly/
+  Redirect URLs: https://TWOJ-LOGIN.github.io/wishly/**
+Bez tego link z maila nie zaprowadzi na Twoja strone.
+
+KROK 4: WGRAJ config.js NA GITHUB (nadpisz stary plik) i przetestuj: zaloz konto na inny adres e-mail,
+kliknij link z maila (sprawdz spam), zaloguj sie.
+Uwagi: darmowe projekty Supabase moga byc wstrzymywane po dluzszej nieaktywnosci (sprawdz aktualne zasady);
+przy zbieraniu e-maili i nazwisk przyda sie krotka polityka prywatnosci (RODO).

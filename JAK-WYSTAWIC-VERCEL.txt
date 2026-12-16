@@ -1,0 +1,48 @@
+WISHLY NA VERCEL + SUPABASE: LOGOWANIE, WERYFIKACJA E-MAIL, WYSZUKIWARKA UZYTKOWNIKOW
+=====================================================================================
+Co sie zmienilo w stronie:
+- Logowanie jest OBOWIAZKOWE. Bez konta nie widac nic (tryb lokalny usuniety).
+- Rejestracja: imie, nazwisko, NICK (unikalny, 3-30 znakow: litery, cyfry, _ . -), e-mail, haslo.
+- Weryfikacja e-mail: po rejestracji idzie mail z linkiem. Dopoki nie klikniesz linku, logowanie jest zablokowane
+  (jest tez przycisk "Wyslij link potwierdzajacy ponownie").
+- Pasek wyszukiwania (u gory po zalogowaniu): wpisz min. 2 znaki nicku, kliknij uzytkownika i zobacz jego listy
+  zyczen (tylko do odczytu; status "kupione" jest ukryty, zeby nie psuc niespodzianki).
+  Wyszukiwarka zwraca tylko nick - nigdy e-maila, imienia ani nazwiska.
+
+KROK 1: SUPABASE (baza + konta)
+1. supabase.com > New project (region np. Frankfurt).
+2. SQL Editor > New query > wklej CALY plik supabase-setup.sql > Run.
+   Mozna uruchomic ponownie na istniejacej bazie (to aktualizacja). Jesli ktos mial juz zduplikowany nick, skrypt
+   dopisze mu krotki ogonek, bo nicki sa teraz unikalne.
+3. Authentication > Providers > Email: "Confirm email" WLACZONE.
+4. Project Settings > API: skopiuj "Project URL" i klucz "anon"/"publishable" do config.js.
+   NIGDY nie wklejaj klucza "service_role"/"secret".
+
+KROK 2: PRAWDZIWE MAILE (inaczej weryfikacja nie dojdzie do klientow)
+Wbudowana wysylka Supabase to ok. 2 maile/godz. i tylko do czlonkow projektu (do testow).
+Authentication > Emails > SMTP Settings > Enable custom SMTP. Polecam Resend albo Brevo z wlasna domena
+(maile z Gmaila czesto laduja w spamie). Dane SMTP dostaniesz w panelu wybranej uslugi.
+Authentication > Emails > Templates > Confirm sign up: temat "Potwierdz swoje konto w wishly",
+tresc: zawartosc pliku email-potwierdzenie.html.
+
+KROK 3: ADRES STRONY W SUPABASE (bardzo wazne dla linku z maila)
+Authentication > URL Configuration:
+  Site URL:      https://TWOJA-DOMENA.pl
+  Redirect URLs: https://TWOJA-DOMENA.pl/**
+Dodaj tez adres testowy Vercela (https://twoj-projekt.vercel.app/**), jesli z niego korzystasz.
+
+KROK 4: VERCEL
+1. Wrzuc zawartosc tego folderu do repozytorium GitHub (index.html w glownym katalogu) i w Vercel: Add New > Project > Import.
+   Framework Preset: "Other". Build Command i Output Directory zostaw puste (to czysta strona statyczna).
+   Alternatywnie: zainstaluj Vercel CLI i w tym folderze uruchom  vercel --prod.
+2. Settings > Domains: dodaj swoja domene i ustaw rekordy DNS, o ktore poprosi Vercel.
+3. Po kazdej zmianie config.js zrob nowy deploy (git push).
+
+KROK 5: TEST
+Zaloz konto na prawdziwy e-mail > sprawdz skrzynke (i spam) > kliknij link > zaloguj sie > zaloz drugie konto
+innym nickiem i wyszukaj pierwsze na pasku wyszukiwania.
+
+UWAGI
+- Klucz "anon" w config.js jest publiczny z zalozenia; dane chroni baza (RLS). Nie wklejaj kluczy "secret".
+- Darmowe projekty Supabase moga byc wstrzymywane po dluzszej nieaktywnosci.
+- Zbierasz e-maile i nazwiska, wiec przyda sie krotka polityka prywatnosci (RODO).
