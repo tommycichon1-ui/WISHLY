@@ -90,7 +90,17 @@ input:focus{outline:2px solid var(--grn);border-color:var(--grn)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .err{color:var(--red);font-size:13px;margin-top:12px;min-height:18px}
 .full{width:100%;margin-top:6px;padding:12px}
-#notice,#localBanner{margin:0 0 18px}
+#notice{margin:0 0 18px}
+.search{position:relative;max-width:440px;margin:0 0 22px;z-index:7}
+.search input{padding-left:14px}
+.qres{position:absolute;left:0;right:0;top:calc(100% + 6px);background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 30px rgba(15,47,35,.18);overflow:hidden;max-height:320px;overflow-y:auto}
+.qrow{display:flex;align-items:center;gap:10px;width:100%;padding:10px 14px;background:none;border:0;border-bottom:1px solid var(--line);font:inherit;font-size:15px;color:var(--ink);text-align:left;cursor:pointer}
+.qrow:last-child{border-bottom:0}
+.qrow:hover,.qrow:focus-visible{background:var(--grnbg);outline:none}
+.qrow .ini{width:28px;height:28px;border-radius:50%;background:var(--gold);color:var(--grnd);display:grid;place-items:center;font-weight:700;font-size:13px;flex:none}
+.qrow small{color:var(--mut)}
+.qmsg{padding:12px 14px;font-size:14px;color:var(--mut)}
+#oBack{margin-bottom:8px;display:inline-block}
 .info{background:var(--grnbg);color:#14452f;border-radius:8px;padding:10px 12px;font-size:13px;margin-top:12px;line-height:1.45}
 .info a{color:inherit;font-weight:700}
 #aResend{margin-top:8px;font-size:13px}
@@ -131,7 +141,7 @@ input:focus{outline:2px solid var(--grn);border-color:var(--grn)}
       <div><label for="rFn">Imię</label><input id="rFn" autocomplete="given-name" maxlength="60"></div>
       <div><label for="rLn">Nazwisko</label><input id="rLn" autocomplete="family-name" maxlength="60"></div>
     </div>
-    <label for="rDn">Nazwa wyświetlana</label><input id="rDn" maxlength="40" placeholder="np. Kasia">
+    <label for="rDn">Nick (po nim inni Cię znajdą)</label><input id="rDn" maxlength="30" autocomplete="nickname" placeholder="np. kasia_91">
   </div>
   <label for="aEmail">E-mail</label><input id="aEmail" type="email" autocomplete="email">
   <label for="aPass">Hasło</label><input id="aPass" type="password" autocomplete="current-password" placeholder="co najmniej 8 znaków">
@@ -143,15 +153,26 @@ input:focus{outline:2px solid var(--grn);border-color:var(--grn)}
 
 <main class="wrap hide" id="app">
   <div class="info hide" id="notice" role="status"></div>
-  <div class="info hide" id="localBanner">Tryb lokalny: Twoje listy zapisują się tylko w tej przeglądarce (bez kont i logowania). Zrób kopię przyciskiem „Eksport”, żeby ich nie stracić.</div>
-  <div class="head"><div><h1 id="hello"></h1><p id="who"></p></div>
-    <div class="count"><svg aria-hidden="true"><use href="#flake"/></svg><span id="count"></span></div></div>
-  <div class="tabs" id="tabs"></div>
-  <div class="bar">
-    <div class="stats" id="stats"></div>
-    <div class="r"><button class="link hide" id="expBtn" type="button">Eksport</button><button class="link hide" id="impBtn" type="button">Import</button><input type="file" id="impFile" accept="application/json,.json" hidden><button class="link danger" id="delList" type="button">Usuń listę</button><button class="btn" id="addBtn" type="button">Dodaj prezent</button></div>
+  <div class="search">
+    <input id="q" type="search" placeholder="Szukaj użytkowników po nicku…" autocomplete="off" maxlength="40" aria-label="Szukaj użytkowników po nicku">
+    <div class="qres hide" id="qres"></div>
   </div>
-  <div class="grid" id="grid"></div>
+  <div id="mine">
+    <div class="head"><div><h1 id="hello"></h1><p id="who"></p></div>
+      <div class="count"><svg aria-hidden="true"><use href="#flake"/></svg><span id="count"></span></div></div>
+    <div class="tabs" id="tabs"></div>
+    <div class="bar">
+      <div class="stats" id="stats"></div>
+      <div class="r"><button class="link danger" id="delList" type="button">Usuń listę</button><button class="btn" id="addBtn" type="button">Dodaj prezent</button></div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+  <div id="other" class="hide">
+    <div class="head"><div><button class="link" id="oBack" type="button">← Wróć do moich list</button><h1 id="oName"></h1><p>Listy życzeń tego użytkownika (tylko do odczytu)</p></div></div>
+    <div class="tabs" id="oTabs"></div>
+    <div class="bar"><div class="stats" id="oStats"></div></div>
+    <div class="grid" id="oGrid"></div>
+  </div>
 </main>
 
 <footer class="foot-trees" aria-hidden="true"><p>Wesołych Świąt!</p><svg preserveAspectRatio="xMidYMax slice"><defs><pattern id="pt" width="200" height="78" patternUnits="userSpaceOnUse"><use href="#tree" x="10" y="20" width="35" height="52" style="color:#2c7a57"/><use href="#tree" x="46" y="34" width="25" height="38" style="color:#1f6b4f"/><use href="#tree" x="76" y="14" width="39" height="58" style="color:#256f4f"/><use href="#tree" x="120" y="30" width="28" height="42" style="color:#2c7a57"/><use href="#tree" x="158" y="18" width="36" height="54" style="color:#1f6b4f"/></pattern></defs><rect width="100%" height="78" fill="url(#pt)"/><rect y="72" width="100%" height="6" fill="#fff"/></svg></footer>
